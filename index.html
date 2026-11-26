@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Présentation Incendies</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Patrick+Hand&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1b1a1f;--mute:#4f4c56;--tint:#6cc3cf;--s1:#a9ae5c;--s2:#e06a40;--s3:#6a6b78;--s4:#8fb6dc;--s5:#6cc3cf;--hand:'Patrick Hand','Segoe Print','Comic Sans MS',sans-serif;--title:'Kalam','Segoe Print','Comic Sans MS',sans-serif}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background-color:var(--tint);background-image:radial-gradient(rgba(27,26,31,.11) 1.1px,transparent 1.6px);background-size:10px 10px;color:var(--ink);font:19px/1.45 var(--hand);overflow-x:clip;transition:background-color .9s ease}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}body{transition:none}}
+.nav{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:16px;background:#fff;border-bottom:3px solid var(--ink);padding:6px max(4vw,16px)}
+.brand{flex:none;display:flex;align-items:center;gap:8px;font:700 22px/1 var(--title);color:var(--ink);text-decoration:none;white-space:nowrap}
+.links{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+.links a{flex:none;padding:9px 10px;color:var(--ink);text-decoration:none;font-size:18px;border:2px solid transparent}
+.links a.on{border-color:var(--ink);background:color-mix(in srgb,var(--tint) 45%,#fff)}
+a:focus-visible,button:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.band{padding:clamp(28px,4vw,56px) max(4vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.cap{display:inline-flex;flex-wrap:wrap;align-items:baseline;gap:4px 16px;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:8px 18px 10px;margin:0 0 24px}
+.cap h2{font:700 clamp(30px,4vw,46px)/1.05 var(--title);margin:0;text-wrap:balance}
+.who{font-size:17px;color:var(--mute)}
+.panel{background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:clamp(16px,2.2vw,28px)}
+.panel h3{font:700 clamp(22px,2.4vw,28px)/1.15 var(--title);margin:0 0 12px;text-wrap:balance}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+.mt{margin-top:24px}
+@media(max-width:900px){.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.g2{grid-template-columns:minmax(0,1fr)}}
+.pts{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.pts li{position:relative;padding-left:24px}
+.pts li::before{content:"";position:absolute;left:3px;top:.5em;width:9px;height:9px;background:var(--ink);transform:rotate(45deg)}
+.c{color:var(--mute);font-size:.86em}
+.big{font:700 clamp(42px,5vw,62px)/1 var(--title);white-space:nowrap;margin:0 0 8px}
+.big small{font-size:.42em;margin-left:6px}
+.callout{background:color-mix(in srgb,var(--tint) 32%,#fff);border:3px solid var(--ink);padding:14px 18px;margin:0 0 18px;font-size:clamp(20px,2.1vw,23px)}
+.rng{display:grid;grid-template-columns:minmax(6em,10em) minmax(0,1fr) auto;gap:4px 12px;align-items:center;margin:9px 0}
+.rng .lab{font-size:17px;line-height:1.2}
+.track{position:relative;height:20px;border:2px solid var(--ink);background:linear-gradient(90deg,transparent calc(50% - 1px),rgba(27,26,31,.28) 0 calc(50% + 1px),transparent 0)}
+.bar{position:absolute;top:2px;bottom:2px;background:color-mix(in srgb,var(--tint) 45%,var(--ink))}
+.val{font-size:17px;white-space:nowrap;text-align:right;font-variant-numeric:tabular-nums}
+.scale{display:flex;justify-content:space-between;font-size:15px;color:var(--mute)}
+@media(max-width:520px){.rng{grid-template-columns:minmax(0,1fr) auto}.rng .lab{grid-column:1/-1}.rng .sp{display:none}}
+.cover{position:relative;min-height:min(80svh,700px);padding:0;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.pool{position:absolute;inset:0;width:100%;height:100%}
+.ttl{position:relative;margin:clamp(16px,3vw,36px);max-width:660px;background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:clamp(16px,2.4vw,30px)}
+.ttl h1{font:700 clamp(40px,6vw,68px)/1.02 var(--title);margin:8px 0 12px;letter-spacing:-.02em;text-wrap:balance}
+.ttl p{margin:0}
+.kick{font-size:18px;color:var(--mute)}
+.sub{font-size:clamp(20px,2.2vw,25px)}
+.auth{margin-top:14px!important;font-size:18px}
+.note{position:relative;align-self:flex-end;margin:0 clamp(16px,3vw,36px) clamp(16px,3vw,36px);background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);padding:10px 16px;max-width:430px}
+.bubble{position:relative;background:#fff;border:3px solid var(--ink);border-radius:26px;padding:16px 22px;font:700 clamp(22px,2.6vw,30px)/1.2 var(--title);margin:14px 0 30px}
+.bubble::before{content:"";position:absolute;left:36px;top:100%;border-style:solid;border-width:24px 20px 0 0;border-color:var(--ink) transparent transparent transparent}
+.bubble::after{content:"";position:absolute;left:40px;top:calc(100% - 4px);border-style:solid;border-width:16px 13px 0 0;border-color:#fff transparent transparent transparent}
+.said{margin:0 0 0 24px;color:var(--mute);font-size:17px}
+.env{display:block;width:100%;max-width:420px;height:auto;margin:0 auto}
+.life{position:relative;height:36px;border:3px solid var(--ink);background:#fff;margin:16px 0 4px}
+.seg{position:absolute;top:0;bottom:0;border-left:2px solid var(--ink);border-right:2px solid var(--ink)}
+.ticks{position:relative;height:24px;font-size:16px;color:var(--mute)}
+.ticks span{position:absolute;transform:translateX(-50%);white-space:nowrap}
+.legend{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.legend li{display:flex;gap:10px;align-items:center}
+.sw{flex:none;width:22px;height:22px;border:2px solid var(--ink)}
+.stage{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:24px;margin-bottom:28px}
+.stage:last-child{margin-bottom:0}
+@media(max-width:760px){.stage{grid-template-columns:minmax(0,1fr)}}
+.art{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:18px}
+.art svg{width:clamp(110px,14vw,160px);height:auto}
+.age{font:700 clamp(30px,3.2vw,44px)/1.05 var(--title);margin:0;text-wrap:balance}
+.per{font-size:22px;margin:6px 0 0}
+.say{font-size:clamp(21px,2.2vw,26px);line-height:1.3;margin:0}
+.row{display:grid;grid-template-columns:9.5em repeat(3,minmax(0,1fr));background:#fff;border:3px solid var(--ink);box-shadow:5px 5px 0 var(--ink);margin-bottom:16px}
+.row>*{padding:12px 14px;border-left:2px solid var(--ink)}
+.row>:first-child{border-left:0;font:700 21px/1.15 var(--title)}
+.row.head>*{font:700 19px/1.2 var(--title)}
+@media(max-width:900px){.row{grid-template-columns:minmax(0,1fr)}.row>*{border-left:0;border-top:2px solid var(--ink)}.row>:first-child{border-top:0}.row.head{display:none}.row [data-l]::before{content:attr(data-l);display:block;font:700 16px/1.3 var(--title)}}
+.next{position:fixed;right:max(16px,2vw);bottom:max(16px,2vw);z-index:6;width:56px;height:56px;border-radius:50%;background:#fff;border:3px solid var(--ink);box-shadow:4px 4px 0 var(--ink);font:700 28px/1 var(--title);color:var(--ink);cursor:pointer}
+.next:active{transform:translate(2px,2px);box-shadow:2px 2px 0 var(--ink)}
+.end{text-align:center}
+.end .cap{margin-inline:auto}
+.foot{margin:18px 0 0;font-size:17px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+@media(max-width:520px){.bt{display:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#couverture"><svg width="26" height="22" viewBox="0 0 26 22" aria-hidden="true"><circle cx="6" cy="16" r="5" fill="#1b1a1f"/><circle cx="20" cy="16" r="5" fill="#1b1a1f"/><circle cx="13" cy="5" r="5" fill="#1b1a1f"/></svg><span class="bt">Incendies</span></a>
+  <nav class="links" aria-label="Sections">
+    <a href="#intro">Introduction</a><a href="#film">Le film</a><a href="#ampleur">Ampleur</a><a href="#clinique">Clinique</a><a href="#sociale">Sociale</a><a href="#institutionnelle">Institutionnelle</a><a href="#vignette">Vignette</a><a href="#parcours">Parcours</a><a href="#forces">Forces</a><a href="#enjeux">Enjeux</a>
+  </nav>
+</header>
+
+<main>
+<section id="couverture" class="band" data-tint="#6cc3cf" data-stop>
+  <div class="wrap cover panel">
+    <svg class="pool" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <linearGradient id="w" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#93dde6"/><stop offset="1" stop-color="#47a6b7"/></linearGradient>
+        <pattern id="fl" width="40" height="22" patternUnits="userSpaceOnUse"><circle cx="10" cy="11" r="8.5" fill="#fff" stroke="#1b1a1f" stroke-width="3"/><circle cx="30" cy="11" r="8.5" fill="#e06a40" stroke="#1b1a1f" stroke-width="3"/></pattern>
+        <pattern id="cw" width="160" height="70" patternUnits="userSpaceOnUse"><path d="M0 35q20-16 40 0t40 0t40 0t40 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="3"/><path d="M-20 4q20-12 40 0t40 0t40 0t40 0t40 0" fill="none" stroke="#fff" stroke-opacity=".3" stroke-width="2"/></pattern>
+        <pattern id="tl" width="60" height="60" patternUnits="userSpaceOnUse"><rect width="60" height="60" fill="#fff"/><path d="M60 0V60M0 60H60" stroke="#1b1a1f" stroke-opacity=".22" stroke-width="2"/></pattern>
+      </defs>
+      <rect width="1200" height="700" fill="url(#w)"/>
+      <rect width="1200" height="700" fill="url(#cw)"/>
+      <g id="lane"><rect y="246" width="1200" height="10" fill="#174a55" opacity=".25"/><rect y="230" width="1200" height="22" fill="url(#fl)"/></g>
+      <use href="#lane" y="190"/>
+      <use href="#lane" y="380"/>
+      <rect width="1200" height="84" fill="url(#tl)"/>
+      <rect y="84" width="1200" height="8" fill="#1b1a1f"/>
+      <path d="M1030 30V160M1090 30V160" stroke="#1b1a1f" stroke-width="12" stroke-linecap="round"/>
+      <path d="M1030 118H1090M1030 146H1090" stroke="#1b1a1f" stroke-width="7" opacity=".55"/>
+    </svg>
+    <div class="ttl">
+      <p class="kick">Guide interventionnel, CRI6538-A Victimologie développementale</p>
+      <h1>Les traumas de guerre chez les femmes</h1>
+      <p class="sub">Une lecture développementale à partir d'<i>Incendies</i> (Villeneuve, 2010)</p>
+      <p class="auth">Emre et Lili, Université de Montréal, automne 2026</p>
+    </div>
+    <p class="note">Montréal, piscine municipale. Trois points tatoués sur un talon rouvrent plus de quarante ans d'histoire.</p>
+  </div>
+</section>
+
+<section id="intro" class="band" data-tint="#e2bf78" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>Introduction</h2><span class="who">Présentée par Lili</span></div>
+    <div class="g2">
+      <div class="panel">
+        <h3>De quoi parle ce guide&nbsp;?</h3>
+        <ul class="pts">
+          <li>Il porte sur les femmes ayant subi des violences liées à la guerre&nbsp;: violences armées, pertes, captivité, torture et violences sexuelles.</li>
+          <li>Dans une perspective développementale, la question n'est pas seulement ce qui est arrivé à ces femmes, mais à quel moment de leur développement cela est arrivé.</li>
+          <li>Nous suivons aussi la façon dont ces expériences se répercutent jusqu'à la vieillesse, et sur la génération suivante.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <p class="callout">Les instruments mesurant l'adversité ignorent presque tous le moment de l'exposition, alors qu'il pourrait s'agir du déterminant le plus important de ses effets. <span class="c">(Perry, 2001)</span></p>
+        <ul class="pts">
+          <li>Notre étude de cas est le film <i>Incendies</i> (Villeneuve, 2010), choisi pour l'intérêt qu'il nous a inspiré et les questions que soulève son visionnement.</li>
+          <li>Nous présentons d'abord le film et la problématique, puis les interventions retenues, en particulier l'art-thérapie et l'approche sensible au trauma.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="film" class="band" data-tint="#e58a5c" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2><i>Incendies</i>, le film</h2><span class="who">Présenté par Emre</span></div>
+    <div class="g2">
+      <div class="panel">
+        <ul class="pts">
+          <li>Adapté de la pièce de Wajdi Mouawad, le film s'inspire de la guerre civile libanaise (1975-1990), mais le pays n'est jamais nommé.</li>
+          <li>À Montréal, Nawal Marwan, immigrante, meurt quelques semaines après un choc survenu à la piscine municipale, qui l'a enfermée dans le mutisme.</li>
+          <li>Par testament, elle demande à ses jumeaux, Jeanne et Simon, de retrouver leur père et un frère dont ils ignoraient l'existence, et leur confie une lettre pour chacun.</li>
+          <li>Jeanne accepte de partir&nbsp;; Simon, dont la relation avec sa mère était plus difficile, est d'abord réticent.</li>
+          <li>Leur enquête révèle que Nawal a été emprisonnée quinze ans pour l'assassinat d'un chef de milice, et violée à plusieurs reprises par le tortionnaire Abou Tarek.</li>
+          <li>Ce tortionnaire est Nihad, son premier fils, enrôlé enfant soldat puis formé à la torture&nbsp;: il est à la fois le demi-frère et le père des jumeaux.</li>
+          <li>Nawal l'avait reconnu par hasard à la piscine, grâce au tatouage au talon et à son visage. Les jumeaux le retrouvent et lui remettent les deux lettres.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <svg class="env" viewBox="0 0 360 230" role="img" aria-label="Deux lettres, l'une pour le père, l'autre pour le frère">
+          <g transform="translate(26 46) rotate(-7)"><rect x="7" y="7" width="170" height="110" fill="#1b1a1f" opacity=".18"/><rect width="170" height="110" rx="4" fill="#fff" stroke="#1b1a1f" stroke-width="4"/><path d="M2 2L85 62L168 2" fill="none" stroke="#1b1a1f" stroke-width="4"/><text x="85" y="96" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="22" fill="#1b1a1f">Au père</text></g>
+          <g transform="translate(168 64) rotate(6)"><rect x="7" y="7" width="170" height="110" fill="#1b1a1f" opacity=".18"/><rect width="170" height="110" rx="4" fill="#fff" stroke="#1b1a1f" stroke-width="4"/><path d="M2 2L85 62L168 2" fill="none" stroke="#1b1a1f" stroke-width="4"/><text x="85" y="96" text-anchor="middle" font-family="Kalam, cursive" font-weight="700" font-size="22" fill="#1b1a1f">Au frère</text></g>
+        </svg>
+        <p class="bubble">«&nbsp;Un plus un, ça peux-tu faire un&nbsp;?&nbsp;»</p>
+        <p class="said">Simon Marwan (Villeneuve, 2010)</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="ampleur" class="band" data-tint="#8ea3c0" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>Ampleur</h2></div>
+    <div class="g3">
+      <div class="panel"><p class="big">117,8<small>millions</small></p><p>de personnes étaient déplacées de force dans le monde fin 2025, soit 1,4&nbsp;% de la population mondiale. <span class="c">(HCR, 2026)</span></p></div>
+      <div class="panel"><p class="big">9 788</p><p>cas de violences sexuelles liées aux conflits ont été vérifiés par l'ONU en 2025, plus du double de 2024 (4 617 cas). <span class="c">(Secrétaire général des Nations Unies, 2026)</span></p></div>
+      <div class="panel"><p class="big">21,4&nbsp;%</p><p>des femmes réfugiées ou déplacées en situation d'urgence humanitaire complexe auraient subi des violences sexuelles, soit environ une sur cinq. <span class="c">(Vu et al., 2014)</span></p></div>
+    </div>
+    <div class="g2 mt">
+      <div class="panel">
+        <h3>Des chiffres sous-estimés</h3>
+        <ul class="pts">
+          <li>Ces violences servent de tactique de guerre, de torture, de terrorisme et de répression politique, et visent massivement les femmes et les filles.</li>
+          <li>Ces chiffres sont un plancher&nbsp;: ces violations restent largement invisibles et sous-déclarées. <span class="c">(Secrétaire général des Nations Unies, 2026)</span></li>
+          <li>La méta-analyse de Vu et al. (2014) relève par ailleurs une forte hétérogénéité entre les études.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Une torture sexuelle</h3>
+        <ul class="pts">
+          <li>La première revue systématique sur la violence sexuelle liée à la guerre chez les civils la définit comme une torture sexuelle&nbsp;: viol individuel, viol collectif et esclavage sexuel.</li>
+          <li>Elle regroupe 20 études menées dans six pays, dont cinq en Afrique, surtout en République démocratique du Congo, auprès de 63 à 20 517 participants&nbsp;; huit incluaient aussi des hommes.</li>
+          <li>Les viols collectifs, les viols et les enlèvements sont les violences les plus souvent signalées. <span class="c">(Ba et Bhopal, 2017)</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="panel mt">
+      <h3>Conséquences physiques&nbsp;: des fourchettes très larges d'une étude à l'autre</h3>
+      <div class="rng"><span class="lab">Grossesse</span><div class="track"><span class="bar" style="left:3.4%;width:42.9%"></span></div><span class="val">3,4 à 46,3&nbsp;%</span></div>
+      <div class="rng"><span class="lab">Lésions ou déchirures génitales</span><div class="track"><span class="bar" style="left:2.1%;width:26.6%"></span></div><span class="val">2,1 à 28,7&nbsp;%</span></div>
+      <div class="rng"><span class="lab">Fistules rectales et vaginales</span><div class="track"><span class="bar" style="left:9%;width:31.7%"></span></div><span class="val">9,0 à 40,7&nbsp;%</span></div>
+      <div class="rng"><span class="lab">Troubles ou dysfonctionnements sexuels</span><div class="track"><span class="bar" style="left:20.1%;width:36.6%"></span></div><span class="val">20,1 à 56,7&nbsp;%</span></div>
+      <div class="rng"><span class="lab">Maladies sexuellement transmissibles</span><div class="track"><span class="bar" style="left:4.6%;width:79%"></span></div><span class="val">4,6 à 83,6&nbsp;%</span></div>
+      <div class="rng"><span class="lab sp"></span><div class="scale"><span>0&nbsp;%</span><span>50&nbsp;%</span><span>100&nbsp;%</span></div><span class="sp"></span></div>
+      <p class="c">Données de 16 études (Ba et Bhopal, 2017).</p>
+    </div>
+  </div>
+</section>
+
+<section id="clinique" class="band" data-tint="#b88aae" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>Importance clinique</h2></div>
+    <div class="g2">
+      <div class="panel">
+        <h3>Santé mentale&nbsp;: des taux élevés, mais très variables</h3>
+        <div class="rng"><span class="lab">TSPT</span><div class="track"><span class="bar" style="left:3.1%;width:72.8%"></span></div><span class="val">3,1 à 75,9&nbsp;%</span></div>
+        <div class="rng"><span class="lab">Anxiété</span><div class="track"><span class="bar" style="left:6.9%;width:68.1%"></span></div><span class="val">6,9 à 75&nbsp;%</span></div>
+        <div class="rng"><span class="lab">Dépression</span><div class="track"><span class="bar" style="left:8.8%;width:67.7%"></span></div><span class="val">8,8 à 76,5&nbsp;%</span></div>
+        <div class="rng"><span class="lab sp"></span><div class="scale"><span>0&nbsp;%</span><span>50&nbsp;%</span><span>100&nbsp;%</span></div><span class="sp"></span></div>
+        <p class="c">Données de 14 études (Ba et Bhopal, 2017).</p>
+      </div>
+      <div class="panel">
+        <div class="duo"><div><p class="big">30,6&nbsp;%</p><p>TSPT</p></div><div><p class="big">30,8&nbsp;%</p><p>Dépression</p></div></div>
+        <ul class="pts mt">
+          <li>Ce sont les prévalences pondérées non ajustées d'une méta-analyse de 181 enquêtes menées auprès de 81 866 personnes réfugiées ou touchées par un conflit, dans 40 pays.</li>
+          <li>Une fois les facteurs méthodologiques contrôlés, la torture est le facteur le plus fortement associé au TSPT. <span class="c">(Steel et al., 2009)</span></li>
+          <li>Ces troubles ne s'estompent pas à l'arrivée dans le pays d'accueil&nbsp;: leur prévalence élevée semble persister de nombreuses années après le déplacement. <span class="c">(Blackmore et al., 2020)</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sociale" class="band" data-tint="#d9b44d" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>Importance sociale</h2></div>
+    <div class="g2">
+      <div class="panel">
+        <h3>Les familles et les enfants</h3>
+        <div class="rng"><span class="lab">Rejet par la famille ou la communauté</span><div class="track"><span class="bar" style="left:3.5%;width:25%"></span></div><span class="val">3,5 à 28,5&nbsp;%</span></div>
+        <div class="rng"><span class="lab">Abandon par le conjoint</span><div class="track"><span class="bar" style="left:6.1%;width:58.6%"></span></div><span class="val">6,1 à 64,7&nbsp;%</span></div>
+        <p class="c">Données de 11 études (Ba et Bhopal, 2017).</p>
+        <ul class="pts">
+          <li>Les répercussions touchent aussi les enfants, y compris ceux nés du viol. <span class="c">(Ba et Bhopal, 2017)</span></li>
+          <li>Chez les familles réfugiées, le trauma parental pourrait affecter indirectement l'enfant par un attachement insécurisant, des pratiques parentales inadaptées et une disponibilité émotionnelle réduite. <span class="c">(Flanagan et al., 2020)</span></li>
+          <li>Le cours présente l'épigénétique avec prudence&nbsp;: chez l'humain, l'association entre adversité précoce et méthylation est «&nbsp;soutenue, mais hétérogène&nbsp;», et la réversibilité des marques «&nbsp;demeure plausible, mais non démontrée&nbsp;» <span class="c">(Daignault, 2026)</span>. Nous nous en tenons donc aux mécanismes relationnels.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Le silence</h3>
+        <p>Victimes d'un crime violent ayant communiqué avec un service d'aide aux victimes ou en ayant utilisé un (ESG 2019)&nbsp;:</p>
+        <div class="rng"><span class="lab">Ensemble</span><div class="track"><span class="bar" style="left:0;width:14%"></span></div><span class="val">14&nbsp;%</span></div>
+        <div class="rng"><span class="lab">Femmes</span><div class="track"><span class="bar" style="left:0;width:18%"></span></div><span class="val">18&nbsp;%</span></div>
+        <div class="rng"><span class="lab">Hommes</span><div class="track"><span class="bar" style="left:0;width:7%"></span></div><span class="val">7&nbsp;%</span></div>
+        <div class="rng"><span class="lab sp"></span><div class="scale"><span>0&nbsp;%</span><span>50&nbsp;%</span><span>100&nbsp;%</span></div><span class="sp"></span></div>
+        <p class="c">(Cotter, 2021)</p>
+        <ul class="pts">
+          <li>Hypothèse&nbsp;: la langue, la méfiance envers les institutions et la honte pourraient accentuer cet écart chez les femmes immigrantes.</li>
+          <li>Les victimes sont trop souvent négligées ou blâmées, par leur entourage comme par les services sociaux, de santé et judiciaires. <span class="c">(Baril, 1984/2002, p. 22 et 95)</span></li>
+          <li>Une femme qui a pris les armes, comme Nawal, ne correspond pas à la «&nbsp;victime idéale&nbsp;» <span class="c">(Christie, 1986)</span> et y est donc d'autant plus exposée.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="institutionnelle" class="band" data-tint="#cc6b5c" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>Importance institutionnelle</h2></div>
+    <div class="g2">
+      <div class="panel">
+        <h3>En droit international</h3>
+        <ul class="pts">
+          <li>Le Statut de Rome, traité fondateur de la Cour pénale internationale, est entré en vigueur le 1<sup>er</sup> juillet 2002. Son préambule affirme que «&nbsp;les crimes les plus graves […] ne sauraient rester impunis&nbsp;». <span class="c">(Statut de Rome, 1998)</span></li>
+          <li>Le viol, l'esclavage sexuel, la grossesse forcée et les autres violences sexuelles de gravité comparable y sont des crimes contre l'humanité lorsqu'ils s'inscrivent dans une attaque généralisée ou systématique contre une population civile (art. 7(1)(g)).</li>
+          <li>Ce sont aussi des crimes de guerre, dans les conflits armés internationaux (art. 8(2)(b)(xxii)) comme non internationaux (art. 8(2)(e)(vi)).</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Au Canada</h3>
+        <ul class="pts">
+          <li>La Loi sur les crimes contre l'humanité et les crimes de guerre a été adoptée en 2000.</li>
+          <li>L'affaire Munyaneza est la première poursuite intentée en vertu de cette loi&nbsp;: Désiré Munyaneza a été reconnu coupable à Montréal des sept chefs d'accusation retenus contre lui, pour des crimes commis au Rwanda en 1994. <span class="c">(R. c. Munyaneza, 2009 QCCS 2201)</span></li>
+          <li>La fin du film n'est donc pas invraisemblable&nbsp;: victimes et auteurs peuvent cohabiter dans la société d'accueil.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="vignette" class="band" data-tint="#6cc3cf" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>Vignette clinique&nbsp;: Mme Nawal M., 60 ans</h2><span class="who">Présentée par Emre</span></div>
+    <div class="g2">
+      <div class="panel">
+        <h3>Anamnèse</h3>
+        <ul class="pts">
+          <li>Elle est secrétaire dans une étude de notaire à Montréal depuis près de vingt ans.</li>
+          <li>Elle a été hospitalisée après un épisode à la piscine municipale&nbsp;: en apercevant trois points tatoués sur le talon d'un baigneur, puis son visage, elle s'est figée et a cessé de répondre.</li>
+          <li>Depuis trois semaines, elle ne parle presque plus, dort peu et refuse de reprendre le travail. Elle écrit pourtant des lettres, qu'elle garde pour elle.</li>
+          <li>Les examens médicaux n'expliquent pas son état.</li>
+          <li>Sa fille Jeanne demande de l'aide&nbsp;; son fils Simon décrit une mère «&nbsp;distante&nbsp;» dont il ne sait presque rien.</li>
+        </ul>
+      </div>
+      <div class="panel">
+        <h3>Une victimisation à chaque étape de la vie</h3>
+        <div class="life" role="img" aria-label="Frise des âges de 14 à 62 ans, colorée par étape de vie">
+          <span class="seg" style="left:2.08%;width:6.25%;background:var(--s1)"></span>
+          <span class="seg" style="left:12.5%;width:10.42%;background:var(--s2)"></span>
+          <span class="seg" style="left:22.92%;width:31.25%;background:var(--s3)"></span>
+          <span class="seg" style="left:54.17%;width:41.67%;background:var(--s4)"></span>
+          <span class="seg" style="left:95.83%;width:4.17%;background:var(--s5)"></span>
+        </div>
+        <div class="ticks"><span style="left:6.25%">17</span><span style="left:22.92%">25</span><span style="left:54.17%">40</span><span style="left:94%">60 ans</span></div>
+        <ul class="legend">
+          <li><span class="sw" style="background:var(--s1)"></span>Adolescence, 17 ans</li>
+          <li><span class="sw" style="background:var(--s2)"></span>Jeune adulte, 20 à 25 ans</li>
+          <li><span class="sw" style="background:var(--s3)"></span>Âge adulte, 25 à 40 ans</li>
+          <li><span class="sw" style="background:var(--s4)"></span>Milieu de vie, 40 à 60 ans</li>
+          <li><span class="sw" style="background:var(--s5)"></span>Vers la vieillesse, 60 ans</li>
+        </ul>
+        <p class="c">Adaptation clinique du personnage de Nawal Marwan&nbsp;; les âges sont fictifs. Contrairement au film, Mme M. survit à l'épisode de la piscine, ce qui permet d'illustrer l'évaluation et l'intervention.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="parcours" class="band" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>Son histoire, reconstituée progressivement</h2></div>
+
+    <div class="stage" data-tint="#a9ae5c" data-stop>
+      <div class="panel art">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><path d="M104 196c-28 0-40-24-38-54 2-26-6-44-2-66 4-24 22-36 44-34 26 2 40 20 38 46-2 22-10 36-8 58 2 30-10 50-34 50z" fill="#1b1a1f" opacity=".18"/><path d="M98 190c-28 0-40-24-38-54 2-26-6-44-2-66 4-24 22-36 44-34 26 2 40 20 38 46-2 22-10 36-8 58 2 30-10 50-34 50z" fill="#fff" stroke="#1b1a1f" stroke-width="5"/><g fill="#fff" stroke="#1b1a1f" stroke-width="4"><circle cx="128" cy="20" r="13"/><circle cx="104" cy="13" r="10"/><circle cx="84" cy="15" r="9"/><circle cx="67" cy="23" r="8"/><circle cx="54" cy="36" r="7"/></g><g fill="#1b1a1f"><circle cx="90" cy="162" r="6"/><circle cx="108" cy="162" r="6"/><circle cx="99" cy="147" r="6"/></g></svg>
+        <div><p class="age">17 ans</p><p class="per">Adolescence</p></div>
+      </div>
+      <div class="panel"><ul class="pts">
+        <li>Enceinte d'un jeune réfugié d'une autre communauté, elle le voit abattu sous ses yeux par un membre de sa famille.</li>
+        <li>Elle est ensuite elle-même menacée de mort au nom de l'honneur familial&nbsp;; sa grand-mère s'interpose.</li>
+        <li>À la naissance, son fils lui est retiré et placé en orphelinat, avec une marque au talon pour qu'elle puisse le retrouver.</li>
+      </ul></div>
+    </div>
+
+    <div class="stage" data-tint="#e06a40" data-stop>
+      <div class="panel art">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="166" rx="88" ry="8" fill="#1b1a1f" opacity=".18"/><rect x="18" y="62" width="164" height="86" rx="14" fill="#fff" stroke="#1b1a1f" stroke-width="5"/><g fill="#cfe6f2" stroke="#1b1a1f" stroke-width="3"><rect x="32" y="74" width="22" height="26" rx="3"/><rect x="60" y="74" width="22" height="26" rx="3"/><rect x="88" y="74" width="22" height="26" rx="3"/><rect x="116" y="74" width="22" height="26" rx="3"/><rect x="148" y="74" width="22" height="60" rx="3"/></g><path d="M18 114H142" stroke="#1b1a1f" stroke-width="4"/><g fill="#1b1a1f"><circle cx="54" cy="150" r="16"/><circle cx="140" cy="150" r="16"/></g><g fill="#fff"><circle cx="54" cy="150" r="6"/><circle cx="140" cy="150" r="6"/></g></svg>
+        <div><p class="age">20 à 25 ans</p><p class="per">Jeune adulte</p></div>
+      </div>
+      <div class="panel"><ul class="pts">
+        <li>Étudiante en ville, elle part à la recherche de son fils quand la guerre éclate, mais l'orphelinat a été détruit.</li>
+        <li>Elle survit au massacre des passagers d'un autobus et voit mourir l'enfant qu'elle tentait de sauver.</li>
+        <li>Elle rejoint ensuite un groupe armé et assassine un chef de milice.</li>
+      </ul></div>
+    </div>
+
+    <div class="stage" data-tint="#6a6b78" data-stop>
+      <div class="panel art">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="46" y="42" width="110" height="120" fill="#1b1a1f" opacity=".18"/><rect x="40" y="36" width="110" height="120" fill="#cfe6f2" stroke="#1b1a1f" stroke-width="5"/><path d="M62 36V156M84 36V156M106 36V156M128 36V156" stroke="#1b1a1f" stroke-width="7"/><rect x="32" y="156" width="126" height="12" fill="#fff" stroke="#1b1a1f" stroke-width="4"/><g fill="#1b1a1f"><ellipse cx="166" cy="72" rx="9" ry="7" transform="rotate(-20 166 72)"/><ellipse cx="180" cy="116" rx="7" ry="5.5" transform="rotate(-20 180 116)"/></g><path d="M174 70V38q12 6 14 18M186 114V90q9 4 10 13" fill="none" stroke="#1b1a1f" stroke-width="4" stroke-linecap="round"/></svg>
+        <div><p class="age">25 à 40 ans</p><p class="per">Âge adulte</p></div>
+      </div>
+      <div class="panel"><ul class="pts">
+        <li>Elle passe quinze ans en détention, où elle est torturée et violée à répétition par un tortionnaire.</li>
+        <li>Elle accouche de jumeaux en prison.</li>
+        <li>Pour tenir, elle chante sans arrêt, ce qui lui vaut le surnom de «&nbsp;la femme qui chante&nbsp;».</li>
+      </ul></div>
+    </div>
+
+    <div class="stage" data-tint="#8fb6dc" data-stop>
+      <div class="panel art">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="40" y="72" width="132" height="100" rx="12" fill="#1b1a1f" opacity=".18"/><path d="M80 66V50q0-10 10-10h20q10 0 10 10v16" fill="none" stroke="#1b1a1f" stroke-width="6"/><rect x="34" y="66" width="132" height="100" rx="12" fill="#fff" stroke="#1b1a1f" stroke-width="5"/><path d="M70 66V166M130 66V166" stroke="#1b1a1f" stroke-width="5"/><path d="M152 70L170 96" stroke="#1b1a1f" stroke-width="3"/><rect x="158" y="96" width="30" height="20" rx="3" fill="#8fb6dc" stroke="#1b1a1f" stroke-width="3"/></svg>
+        <div><p class="age">40 à 60 ans</p><p class="per">Milieu de vie</p></div>
+      </div>
+      <div class="panel"><ul class="pts">
+        <li>Libérée, elle émigre à Montréal avec ses jumeaux.</li>
+        <li>Elle travaille de façon stable et ne parle jamais de son passé.</li>
+      </ul></div>
+    </div>
+
+    <div class="stage" data-tint="#6cc3cf" data-stop>
+      <div class="panel art">
+        <svg viewBox="0 0 200 200" aria-hidden="true"><rect x="0" y="48" width="200" height="14" fill="#fff" stroke="#1b1a1f" stroke-width="4"/><path d="M50 196V42q0-24 24-24q22 0 22 22v8M110 196V42q0-24 24-24q22 0 22 22v8" fill="none" stroke="#1b1a1f" stroke-width="8" stroke-linecap="round"/><path d="M50 100H110M50 134H110M50 168H110" stroke="#1b1a1f" stroke-width="6"/><path d="M0 112q25-10 50 0t50 0t50 0t50 0V200H0z" fill="#93dde6" fill-opacity=".6" stroke="#1b1a1f" stroke-width="4"/></svg>
+        <div><p class="age">60 ans</p><p class="per">Vers la vieillesse</p></div>
+      </div>
+      <div class="panel"><ul class="pts">
+        <li>À la piscine, elle comprend que son fils disparu et son tortionnaire sont le même homme.</li>
+        <li>Cet homme vit lui aussi à Montréal.</li>
+      </ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="forces" class="band" data-tint="#f0cf62" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>Forces et ressources</h2></div>
+    <div class="g2">
+      <div class="panel"><p class="say">Elle est scolarisée et maîtrise l'écrit.</p></div>
+      <div class="panel"><p class="say">Elle mobilise des stratégies de résistance actives, comme le chant.</p></div>
+      <div class="panel"><p class="say">Elle occupe un emploi stable et entretient un lien de confiance de longue date avec son employeur.</p></div>
+      <div class="panel"><p class="say">Elle peut exprimer par l'écriture ce qu'elle ne peut pas dire.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="enjeux" class="band" data-tint="#e6e1d7" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>Enjeux développementaux illustrés</h2></div>
+    <div class="row head"><span>Période</span><span>Victimisation</span><span>Enjeux développementaux</span><span>Ancrage dans le cours</span></div>
+    <div class="row"><span style="background:color-mix(in srgb,var(--s1) 55%,#fff)">Adolescence</span><span data-l="Victimisation">Violence «&nbsp;d'honneur&nbsp;», meurtre du partenaire, séparation forcée du nouveau-né.</span><span data-l="Enjeux développementaux">Identité et autonomie en construction, maternité interrompue, deuil sans réponse.</span><span data-l="Ancrage dans le cours">Adversité avant 18 ans&nbsp;; logique dose-réponse des ACE <span class="c">(Felitti et al., 1998)</span>, même si ces événements ne figurent pas parmi les sept catégories de l'étude&nbsp;; le moment de l'adversité compte <span class="c">(Perry, 2001)</span>.</span></div>
+    <div class="row"><span style="background:color-mix(in srgb,var(--s2) 55%,#fff)">Jeune adulte</span><span data-l="Victimisation">Témoin d'un massacre, perte d'un enfant, passage à la violence armée.</span><span data-l="Enjeux développementaux">Projets d'études brisés, culpabilité du survivant, frontière floue entre victime et auteure.</span><span data-l="Ancrage dans le cours">Polyvictimisation, concept transposé à l'âge adulte <span class="c">(Finkelhor et al., 2007)</span>&nbsp;; «&nbsp;victime idéale&nbsp;» <span class="c">(Christie, 1986)</span>.</span></div>
+    <div class="row"><span style="background:color-mix(in srgb,var(--s3) 55%,#fff)">Âge adulte</span><span data-l="Victimisation">Captivité, torture, viols répétés, grossesse issue de viols en détention.</span><span data-l="Enjeux développementaux">Atteintes à la régulation des émotions, à l'image de soi et aux relations.</span><span data-l="Ancrage dans le cours">TSPT complexe <span class="c">(CIM-11&nbsp;; OMS, 2019)</span>&nbsp;; Herman (1992)&nbsp;; figement et dissociation <span class="c">(Daignault, 2026)</span>.</span></div>
+    <div class="row"><span style="background:color-mix(in srgb,var(--s4) 55%,#fff)">Milieu de vie</span><span data-l="Victimisation">Exil, maternité d'enfants nés du viol, silence.</span><span data-l="Enjeux développementaux">Parentalité sous l'effet du trauma, disponibilité émotionnelle réduite.</span><span data-l="Ancrage dans le cours">Transmission intergénérationnelle <span class="c">(Flanagan et al., 2020)</span>&nbsp;; «&nbsp;Qu'est-ce qui t'est arrivé&nbsp;?&nbsp;» <span class="c">(Daignault, 2026)</span>.</span></div>
+    <div class="row"><span style="background:color-mix(in srgb,var(--s5) 55%,#fff)">Vers la vieillesse</span><span data-l="Victimisation">Réactivation par un déclencheur (tatouage, visage).</span><span data-l="Enjeux développementaux">Retour des symptômes après des décennies, mutisme.</span><span data-l="Ancrage dans le cours">Réactivation tardive par un rappel direct du trauma, à distinguer du stress à apparition tardive <span class="c">(Davison et al., 2006)</span>&nbsp;; neuroception de la menace <span class="c">(Porges, 2007, cité dans Kozlowitz et al., 2021)</span>, une théorie aujourd'hui contestée.</span></div>
+  </div>
+</section>
+
+<section id="suite" class="band end" data-tint="#6cc3cf" data-stop>
+  <div class="wrap">
+    <div class="cap"><h2>À suivre&nbsp;: ancrage théorique, évaluation et interventions</h2></div>
+    <p class="panel foot">Références complètes dans le guide interventionnel. Emre et Lili, CRI6538-A, Université de Montréal.</p>
+  </div>
+</section>
+</main>
+
+<button class="next" type="button" aria-label="Case suivante (flèche droite)">↓</button>
+
+<script>
+{
+const b=document.body;
+const root=document.documentElement;
+const nav=document.querySelector('.nav');
+const links=[...document.querySelectorAll('.links a')];
+const stops=[...document.querySelectorAll('[data-stop]')];
+const red=matchMedia('(prefers-reduced-motion: reduce)');
+const beh=()=>red.matches?'auto':'smooth';
+const off=()=>nav.offsetHeight+12;
+const setPad=()=>{root.style.scrollPaddingTop=off()+'px'};
+setPad();
+addEventListener('resize',setPad);
+const tintObs=new IntersectionObserver(es=>{
+  for(const e of es){
+    if(!e.isIntersecting) continue;
+    b.style.setProperty('--tint',e.target.dataset.tint);
+    const s=e.target.closest('section');
+    const id=s?s.id:'';
+    for(const a of links){
+      const on=a.getAttribute('href')==='#'+id;
+      a.classList.toggle('on',on);
+      if(on) a.parentElement.scrollTo({left:a.offsetLeft-60});
+    }
+  }
+},{rootMargin:'-40% 0px -55% 0px'});
+document.querySelectorAll('[data-tint]').forEach(t=>tintObs.observe(t));
+function next(){
+  const top=off()+8, vh=innerHeight;
+  const cur=stops.filter(s=>s.getBoundingClientRect().top<=top).pop();
+  const nxt=stops.find(s=>s.getBoundingClientRect().top>top);
+  if(cur&&cur.getBoundingClientRect().bottom>vh+30&&(!nxt||nxt.getBoundingClientRect().top>vh*0.6)){scrollBy({top:vh*0.75,behavior:beh()});return}
+  if(nxt) nxt.scrollIntoView({behavior:beh(),block:'start'});
+}
+function prev(){
+  const top=off()-8;
+  const p=stops.filter(s=>s.getBoundingClientRect().top<top).pop();
+  if(p) p.scrollIntoView({behavior:beh(),block:'start'});
+}
+document.querySelector('.next').addEventListener('click',next);
+addEventListener('keydown',e=>{
+  if(e.altKey||e.ctrlKey||e.metaKey) return;
+  if(e.key==='ArrowRight'||e.key==='PageDown'){e.preventDefault();next()}
+  else if(e.key==='ArrowLeft'||e.key==='PageUp'){e.preventDefault();prev()}
+});
+}
+</script>
+</body>
+</html>
